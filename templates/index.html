@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Prediksi Pemesanan Roti</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --crust:#2b1810;
+    --crust-light:#4a2c1c;
+    --flour:#f7ede1;
+    --flour-dim:#e9dcc8;
+    --gold:#c8893a;
+    --ember:#b8442f;
+    --sesame:#e8c468;
+    --line: rgba(247,237,225,0.14);
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    min-height:100vh;
+    background:
+      radial-gradient(circle at 15% 10%, rgba(200,137,58,0.12), transparent 40%),
+      radial-gradient(circle at 85% 90%, rgba(184,68,47,0.10), transparent 45%),
+      var(--crust);
+    font-family:'Inter', sans-serif;
+    color:var(--flour);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:32px 16px;
+  }
+  .stage{
+    width:100%;
+    max-width:420px;
+  }
+  .eyebrow{
+    font-size:11px;
+    letter-spacing:0.18em;
+    text-transform:uppercase;
+    color:var(--gold);
+    margin-bottom:6px;
+    font-weight:600;
+  }
+  h1{
+    font-family:'Fraunces', serif;
+    font-weight:700;
+    font-size:34px;
+    line-height:1.05;
+    margin:0 0 6px;
+    color:var(--flour);
+  }
+  h1 em{
+    font-style:italic;
+    color:var(--sesame);
+  }
+  .subtitle{
+    color:var(--flour-dim);
+    opacity:0.65;
+    font-size:13.5px;
+    margin:0 0 26px;
+  }
+  .card{
+    background:var(--crust-light);
+    border:1px solid var(--line);
+    border-radius:18px;
+    padding:28px 26px;
+    box-shadow:0 24px 60px -20px rgba(0,0,0,0.6);
+  }
+  .field{
+    margin-bottom:18px;
+  }
+  .field label{
+    display:block;
+    font-size:12px;
+    letter-spacing:0.06em;
+    text-transform:uppercase;
+    color:var(--gold);
+    margin-bottom:7px;
+    font-weight:600;
+  }
+  select{
+    width:100%;
+    padding:11px 12px;
+    border-radius:9px;
+    border:1px solid var(--line);
+    background:rgba(247,237,225,0.05);
+    color:var(--flour);
+    font-size:14.5px;
+    font-family:'Inter', sans-serif;
+    appearance:none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23c8893a' stroke-width='2' fill='none' fill-rule='evenodd'/%3E%3C/svg%3E");
+    background-repeat:no-repeat;
+    background-position:right 14px center;
+  }
+  select:focus{
+    outline:none;
+    border-color:var(--gold);
+    box-shadow:0 0 0 3px rgba(200,137,58,0.2);
+  }
+  button{
+    width:100%;
+    margin-top:6px;
+    padding:13px;
+    border:none;
+    border-radius:9px;
+    background:linear-gradient(135deg, var(--gold), var(--ember));
+    color:var(--flour);
+    font-size:14.5px;
+    font-weight:600;
+    font-family:'Inter', sans-serif;
+    cursor:pointer;
+    transition:transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  button:hover{
+    transform:translateY(-1px);
+    box-shadow:0 10px 24px -8px rgba(184,68,47,0.55);
+  }
+  button:active{
+    transform:translateY(0);
+  }
+
+  .result{
+    margin-top:24px;
+    padding-top:22px;
+    border-top:1px dashed var(--line);
+  }
+  .result-label{
+    font-size:12px;
+    color:var(--flour-dim);
+    opacity:0.7;
+    margin-bottom:10px;
+  }
+  .result-number{
+    font-family:'Fraunces', serif;
+    font-weight:700;
+    font-size:46px;
+    color:var(--sesame);
+    line-height:1;
+    display:flex;
+    align-items:baseline;
+    gap:8px;
+  }
+  .result-number span{
+    font-size:16px;
+    font-weight:500;
+    color:var(--flour-dim);
+    opacity:0.7;
+    font-family:'Inter', sans-serif;
+  }
+  .gauge{
+    margin-top:14px;
+    height:8px;
+    border-radius:5px;
+    background:rgba(247,237,225,0.08);
+    overflow:hidden;
+  }
+  .gauge-fill{
+    height:100%;
+    border-radius:5px;
+    background:linear-gradient(90deg, var(--gold), var(--sesame));
+    width:0%;
+    transition:width 0.7s cubic-bezier(.22,.9,.3,1.3);
+  }
+  .note{
+    margin-top:22px;
+    font-size:11px;
+    color:var(--flour-dim);
+    opacity:0.45;
+    line-height:1.5;
+  }
+</style>
+</head>
+<body>
+  <div class="stage">
+    <div class="eyebrow">Toko Roti &middot; Estimasi Harian</div>
+    <h1>Berapa roti yang akan <em>laku</em> hari ini?</h1>
+    <p class="subtitle">Masukkan kondisi hari ini, sistem akan memperkirakan jumlah pesanan.</p>
+
+    <div class="card">
+      <form method="POST">
+        <div class="field">
+          <label for="jenis_roti">Jenis Roti</label>
+          <select name="jenis_roti" id="jenis_roti">
+            {% for jenis in jenis_roti_list %}
+            <option value="{{ jenis }}" {% if jenis == form_data.jenis_roti %}selected{% endif %}>{{ jenis }}</option>
+            {% endfor %}
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="hari">Hari</label>
+          <select name="hari" id="hari">
+            {% for hari in hari_list %}
+            <option value="{{ hari }}" {% if hari == form_data.hari %}selected{% endif %}>{{ hari }}</option>
+            {% endfor %}
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="cuaca">Cuaca</label>
+          <select name="cuaca" id="cuaca">
+            {% for cuaca in cuaca_list %}
+            <option value="{{ cuaca }}" {% if cuaca == form_data.cuaca %}selected{% endif %}>{{ cuaca }}</option>
+            {% endfor %}
+          </select>
+        </div>
+
+        <button type="submit">Prediksi Sekarang</button>
+      </form>
+
+      {% if hasil_prediksi is not none %}
+      <div class="result">
+        <div class="result-label">{{ form_data.jenis_roti }} &middot; {{ form_data.hari }} &middot; {{ form_data.cuaca }}</div>
+        <div class="result-number">{{ hasil_prediksi }}<span>pcs diperkirakan terjual</span></div>
+        <div class="gauge"><div class="gauge-fill" id="gaugeFill"></div></div>
+      </div>
+      <script>
+        (function(){
+          var val = {{ hasil_prediksi }};
+          var pct = Math.min(100, (val / 100) * 100);
+          requestAnimationFrame(function(){
+            document.getElementById('gaugeFill').style.width = pct + '%';
+          });
+        })();
+      </script>
+      {% endif %}
+    </div>
+
+    <p class="note">*Versi demo — angka dihitung dari rumus sederhana (bukan model machine learning sungguhan).</p>
+  </div>
+</body>
+</html>
